@@ -1,0 +1,17 @@
+.site-nav { padding: 1rem 2rem; background: #fff; border-bottom: 1px solid #eee; }
+.site-nav a { margin-right: 1rem; color: #333; text-decoration: none; }
+
+.hero { padding: 4rem 2rem; text-align: center; background: #f5f5f5; }
+.hero h1 { font-size: 2rem; margin: 0 0 0.5rem; }
+.hero p { margin: 0 0 1.5rem; color: #555; }
+.btn-cta { display: inline-block; padding: 0.75rem 1.5rem; background: #c0392b; color: #fff; text-decoration: none; border-radius: 4px; }
+
+.content-grid { display: grid; grid-template-columns: 1fr; gap: 1rem; padding: 2rem; }
+.content-grid article { padding: 1rem; background: #fafafa; border-radius: 4px; }
+
+.site-footer { padding: 2rem; text-align: center; color: #555; }
+
+@media (min-width: 768px) {
+  .hero h1 { font-size: 2.5rem; }
+  .content-grid { grid-template-columns: 1fr 1fr; gap: 2rem; }
+}

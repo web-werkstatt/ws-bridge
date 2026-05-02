@@ -1,0 +1,37 @@
+# ws-bridge — FastAPI-Multi-Projekt-Konverter Webstudio-ssg → Astro-Komponenten
+# Pattern: bentopdf-/webstudio-Style (proxy-network extern, kein Host-Port-Binding,
+# basic_auth via Caddy davor)
+#
+# Deployment-Pfad auf SaaS-VM: /data/ws-bridge/
+# Caddy-Block (separate Datei): bridge.webideas24.com → ws-bridge:8000
+#
+# Inkrementell V1: nur ein Container (Bridge selbst). DB/MinIO nicht noetig.
+
+services:
+  ws-bridge:
+    build:
+      context: ..
+      dockerfile: infrastructure/Dockerfile
+    container_name: ws-bridge
+    restart: unless-stopped
+    volumes:
+      # Project-Configs: live editierbar ohne Container-Restart
+      - ./configs:/app/configs:ro
+      # Samples: gitignored, fuer Test-Runs
+      - ./samples:/app/samples:ro
+      # Output-Tmp: konvertierte ZIPs, automatisch aufgeraeumt
+      - ws-bridge-tmp:/tmp/ws-bridge
+    environment:
+      WS_BRIDGE_CONFIGS_DIR: /app/configs
+      WS_BRIDGE_SAMPLES_DIR: /app/samples
+      WS_BRIDGE_OUTPUT_TMP_DIR: /tmp/ws-bridge
+      WS_BRIDGE_MAX_UPLOAD_MB: "50"
+    networks:
+      - proxy-network
+
+volumes:
+  ws-bridge-tmp:
+
+networks:
+  proxy-network:
+    external: true

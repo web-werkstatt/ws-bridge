@@ -1,0 +1,24 @@
+# Beispiel-Projekt-Config — als Vorlage kopieren nach <slug>.yaml
+# Schema: src/ws_bridge/config.py → ProjectConfig
+#
+# Validierung: slug muss [a-z][a-z0-9-]{1,30} matchen (kein Path-Traversal moeglich)
+
+slug: example
+display_name: "Beispiel-Projekt"
+
+output:
+  components_dir: src/components/generated/
+  styles_dir:     src/styles/generated/
+  assets_dir:     public/generated/
+
+tailwind:
+  version: 3
+  preserve_responsive: true     # V1: Media Queries 1:1 durchreichen
+
+sections:
+  heuristics: [hero, cta, footer, header, navigation]
+  naming: PascalCase            # → Hero.astro, CtaSection.astro, Footer.astro
+
+post_process:
+  prettier: true
+  astro_check: false             # V1 aus, V2 optional

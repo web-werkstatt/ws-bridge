@@ -1,0 +1,23 @@
+# IR-Tours — visuelle Authoring-Werkstatt fuer Marketing-/Landing-Pages
+# Astro-Frontend: /mnt/projects/proj_irtours/frontend-webseite/astro-frontend/
+# Sprint BY: SPRINT_BY_WEBSTUDIO_BRIDGE_INTEGRATION.md
+
+slug: irtours
+display_name: "IR-Tours"
+
+output:
+  components_dir: src/components/generated/
+  styles_dir:     src/styles/generated/
+  assets_dir:     public/generated/
+
+tailwind:
+  version: 3
+  preserve_responsive: true
+
+sections:
+  heuristics: [hero, cta, footer, header, navigation, gallery, testimonials, content]
+  naming: PascalCase
+
+post_process:
+  prettier: true
+  astro_check: false

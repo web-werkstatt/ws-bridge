@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+build/
+dist/
+*.egg
+
+# Venv
+.venv/
+venv/
+env/
+
+# Geheimnisse
+.env
+.env.local
+secrets/
+
+# Samples — Webstudio-Exporte sind gross + projekt-spezifisch
+samples/*/
+!samples/.gitkeep
+
+# Output-Tmp
+/tmp/
+*.tmp.zip
+
+# OS / Editor
+.DS_Store
+.idea/
+.vscode/
+*.swp
+*~
+
+# Backups
+*.bak

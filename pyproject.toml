@@ -1,0 +1,52 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ws-bridge"
+version = "0.1.0"
+description = "Webstudio-ssg → Astro-Komponenten Konverter (Multi-Projekt-FastAPI-Service)"
+authors = [{name = "web-werkstatt", email = "info@web-werkstatt.at"}]
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.12"
+
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.32",
+    "pydantic>=2.9",
+    "pydantic-settings>=2.6",
+    "beautifulsoup4>=4.12",
+    "tinycss2>=1.4",
+    "jinja2>=3.1",
+    "pyyaml>=6.0",
+    "python-multipart>=0.0.18",  # ZIP-Uploads via FastAPI
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3",
+    "pytest-asyncio>=0.24",
+    "syrupy>=4.7",
+    "httpx>=0.27",  # FastAPI TestClient
+    "ruff>=0.7",
+    "mypy>=1.13",
+]
+
+[project.scripts]
+ws-bridge = "ws_bridge.main:run"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.mypy]
+strict = true
+python_version = "3.12"

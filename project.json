@@ -1,0 +1,15 @@
+{
+  "name": "ws-bridge",
+  "description": "Webstudio-ssg → Astro-Komponenten Konverter (Multi-Projekt-FastAPI-Service)",
+  "category": "",
+  "topic": "api",
+  "tags": [
+    "python"
+  ],
+  "group": null,
+  "priority": null,
+  "status": "active",
+  "project_type": "project",
+  "created_date": "2026-05-02",
+  "auto_generated": true
+}
